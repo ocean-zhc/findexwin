@@ -11,7 +11,6 @@ import {
   Folder,
   FolderPlus,
   Image as ImageIcon,
-  KeyRound,
   LayoutGrid,
   List,
   Music,
@@ -45,7 +44,7 @@ import { LiquidGlassTabs, type GlassTabOption } from '@/components/LiquidGlassTa
 import { toast } from '@/components/liquid-glass/glass-toast'
 import { useI18n } from '@/i18n'
 import { buildActiveFilterChips, type ActiveFilterChip } from '@/lib/activeFilters'
-import { basenameOf, formatCount, formatTrialRemaining } from '@/lib/format'
+import { basenameOf, formatCount } from '@/lib/format'
 import { isInsidePath, samePath } from '@/lib/folderSelection'
 import { isEnterBlockedByIme, isEscapeBlockedByIme, isImeEvent } from '@/lib/ime'
 import { shouldSpaceTriggerPreview } from '@/lib/keyboard'
@@ -387,7 +386,7 @@ export function SearchWindow({
 
   // Focus input on initial mount and window focus (unless an overlay is open)
   useEffect(() => {
-    if (settingsOpen || folderPickerOpen || licenseOpen || licenseStatus?.state === 'expired') return
+    if (settingsOpen || folderPickerOpen || licenseOpen) return
     const id = window.setTimeout(() => inputCtrl.focus(), 40)
     const onFocus = () => inputCtrl.focus()
     window.addEventListener('focus', onFocus)
@@ -395,7 +394,7 @@ export function SearchWindow({
       window.clearTimeout(id)
       window.removeEventListener('focus', onFocus)
     }
-  }, [folderPickerOpen, inputCtrl, licenseOpen, licenseStatus?.state, settingsOpen])
+  }, [folderPickerOpen, inputCtrl, licenseOpen, settingsOpen])
 
   const handleOpen = useCallback(
     (id: string, line: number | null = null) => {
@@ -527,7 +526,7 @@ export function SearchWindow({
 
   // Keyboard shortcuts
   useEffect(() => {
-    if (settingsOpen || folderPickerOpen || licenseOpen || licenseStatus?.state === 'expired') return
+    if (settingsOpen || folderPickerOpen || licenseOpen) return
     const onKeyDown = (event: KeyboardEvent) => {
       const mod = event.metaKey || event.ctrlKey
       const activeEl = document.activeElement as HTMLElement | null
@@ -682,7 +681,6 @@ export function SearchWindow({
     inputCtrl,
     inputValue,
     licenseOpen,
-    licenseStatus?.state,
     moveSelection,
     quickPreviewOpen,
     refresh,
@@ -847,20 +845,6 @@ export function SearchWindow({
               }
             />
           </div>
-
-          {licenseStatus?.state === 'trial' && (
-            <button
-              type="button"
-              onClick={() => setLicenseOpen(true)}
-              title={t('Manage License')}
-              className="inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-full border border-[#007aff]/25 bg-white/65 px-3 text-[11.5px] font-medium text-[#0055cc] shadow-[inset_0_1px_0_rgba(255,255,255,0.8)] backdrop-blur-md transition-[background-color,transform] hover:bg-white/85 active:scale-[0.97] dark:border-sky-400/28 dark:bg-sky-400/16 dark:text-sky-100 dark:hover:bg-sky-400/24"
-            >
-              <KeyRound className="size-3.5 shrink-0" />
-              <span className="whitespace-nowrap tabular-nums">
-                {formatTrialRemaining(licenseStatus.trialRemainingSecs, lang)}
-              </span>
-            </button>
-          )}
 
           <GlassButtonGroup
             size="md"
@@ -1463,16 +1447,13 @@ export function SearchWindow({
       )}
 
       <LicenseDialog
-        open={(licenseOpen || licenseStatus?.state === 'expired') && !settingsOpen}
-        dismissible={licenseStatus?.state !== 'expired'}
+        open={licenseOpen && !settingsOpen}
+        dismissible={true}
         status={licenseStatus}
         appearance={appearance}
         onClose={() => setLicenseOpen(false)}
         onStatusChange={(next) => {
           setLicenseStatus(next)
-          if (next.unlocked && snapshot.query.trim()) {
-            refresh().catch(() => {})
-          }
         }}
         onOpenSettings={() => {
           setSettingsTab('general')

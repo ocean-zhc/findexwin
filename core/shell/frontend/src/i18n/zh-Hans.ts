@@ -310,7 +310,7 @@ export const zhHans: Record<string, string> = {
   'Download': '下载',
   'Privacy': '隐私',
   'Findex reads the folders you choose and keeps what it learns in its index, on this Mac. It goes online only to download its model, once, and to check for updates (General), which sends nothing about your files.':
-    'Findex 读取所选文件夹并将索引保存在本机；仅在下载模型与验证许可证时联网，绝不上传任何文件或搜索记录。',
+    'Findex 读取所选文件夹并将索引保存在本机；仅在首次下载模型与手动检查更新时联网，绝不上传任何文件或搜索记录。',
 
   // Setup / Code Folders View
   'Welcome to Findex': '欢迎使用 Findex',
@@ -539,10 +539,10 @@ export const zhHans: Record<string, string> = {
   'Opening download for Findex %@…': '正在从官网下载 Findex %@…',
   'Failed to check updates. Visit findexmac.com to download the latest version.':
     '检查更新失败，请稍后重试或前往 findexmac.com 下载最新版。',
-  'Findex %@ is available on findexmac.com. Download and drag to Applications to upgrade — your license, model, and index are kept automatically.':
-    '官网已发布 Findex %@，下载后拖入「应用程序」覆盖安装即可，已有授权、模型与索引会自动保留。',
-  'Findex %@ is available on findexmac.com/win. Download and run the installer to upgrade — your license, model, and index are kept automatically.':
-    '官网已发布 Findex %@，下载并运行安装程序覆盖升级即可，已有授权、模型与索引会自动保留。',
+  'Findex %@ is available on findexmac.com. Download and drag to Applications to upgrade — your model and index are kept automatically.':
+    '官网已发布 Findex %@，下载后拖入「应用程序」覆盖安装即可，已有模型与索引会自动保留。',
+  'Findex %@ is available on findexmac.com/win. Download and run the installer to upgrade — your model and index are kept automatically.':
+    '官网已发布 Findex %@，下载并运行安装程序覆盖升级即可，已有模型与索引会自动保留。',
   'Preview': '预览',
   'Show in Explorer': '在资源管理器中显示',
   'Settings (Ctrl+,)': '设置（Ctrl+,）',
@@ -556,4 +556,14 @@ export const zhHans: Record<string, string> = {
     'Findex 只读取你选择的文件夹，并把建立好的索引保留在这台电脑本地。它只在首次下载模型和检查更新（通用设置）时联网，不会上传关于你文件的任何信息。',
   'A result opens there at the line that matched. Space shows the whole file in Preview.':
     '结果会直接跳转到匹配的行。按空格键可预览完整文件。',
+  'Free & Open Source': '免费开源',
+  'Findex Open Source (MIT)': 'Findex 开源版（MIT）',
+  'Permanently unlocked · No trial, no paywall, no license key':
+    '永久免费解锁 · 无试用期、无付费墙、无激活码',
+  'Paid licensing and checkout are permanently closed. All search, OCR, semantic indexing, and preview features run free and locally under the MIT License.':
+    '原付费授权与结账通道已永久锁定关闭。所有搜索、OCR、多模态语义索引与预览功能均在本地免费运行，基于 MIT 协议开源。',
+  'Open Source Details': '查看详情',
+  'Official Website': '官方网站',
+  'Source Code': '开源仓库',
+  'GitHub': 'GitHub',
 }

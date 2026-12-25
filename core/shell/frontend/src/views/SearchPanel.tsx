@@ -1,5 +1,5 @@
 import { createInputController } from '@ui-sdk/react/input'
-import { ChevronDown, ChevronUp, ExternalLink, GripHorizontal, KeyRound, Lock, Maximize2, PanelRight, Search } from 'lucide-react'
+import { ChevronDown, ChevronUp, ExternalLink, GripHorizontal, Maximize2, PanelRight, Search } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useRef, useState, type MouseEvent as ReactMouseEvent } from 'react'
 import { PreviewDetail } from '@/components/PreviewDetail'
 import { QuickPreviewDialog } from '@/components/QuickPreviewDialog'
@@ -12,7 +12,7 @@ import { useI18n } from '@/i18n'
 import { isEnterBlockedByIme, isEscapeBlockedByIme, isImeEvent } from '@/lib/ime'
 import { shouldSpaceTriggerPreview } from '@/lib/keyboard'
 import { canDragPanelFromTarget } from '@/lib/panelDrag'
-import { appApi, isMacHost, isTauriRuntime, licenseApi } from '@/lib/tauri'
+import { appApi, isMacHost, isTauriRuntime } from '@/lib/tauri'
 import {
   glassCardPropsFor,
   isFrostedAppearance,
@@ -20,7 +20,7 @@ import {
   searchInputPropsFor,
   type ResolvedTheme,
 } from '@/lib/theme'
-import type { AppearanceStyle, CombinedResultDto, LicenseStatus } from '@/lib/types'
+import type { AppearanceStyle, CombinedResultDto } from '@/lib/types'
 import { useSession } from '@/lib/useSession'
 
 export function SearchPanel({
@@ -52,7 +52,6 @@ export function SearchPanel({
   const [inputCtrl] = useState(createInputController)
   const [quickPreviewOpen, setQuickPreviewOpen] = useState(false)
   const [contextMenu, setContextMenu] = useState<ContextMenuState | null>(null)
-  const [licenseStatus, setLicenseStatus] = useState<LicenseStatus | null>(null)
   const [showPanelPreview, setShowPanelPreview] = useState(() => {
     try {
       const saved = localStorage.getItem('findex:panelPreview')
@@ -141,30 +140,7 @@ export function SearchPanel({
     const observer = new ResizeObserver(syncBounds)
     observer.observe(el)
     return () => observer.disconnect()
-  }, [nativeGlass, quickPreviewOpen, panelResults.length, showPanelPreview, snapshot.error, snapshot.recentSearches.length, snapshot.searching, licenseStatus?.state])
-
-  useEffect(() => {
-    let active = true
-    let unlisten: (() => void) | null = null
-    licenseApi
-      .status()
-      .then((res) => {
-        if (active) setLicenseStatus(res)
-      })
-      .catch(() => {})
-    licenseApi
-      .onLicenseChanged((next) => {
-        if (active) setLicenseStatus(next)
-      })
-      .then((fn) => {
-        if (active) unlisten = fn
-        else fn()
-      })
-    return () => {
-      active = false
-      if (unlisten) unlisten()
-    }
-  }, [])
+  }, [nativeGlass, quickPreviewOpen, panelResults.length, showPanelPreview, snapshot.error, snapshot.recentSearches.length, snapshot.searching])
 
   // Subscribe to panel lifecycle events (panel-shown, debug-query)
   useEffect(() => {
@@ -568,33 +544,7 @@ export function SearchPanel({
         </div>
       )}
 
-      {licenseStatus?.state === 'expired' && (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-amber-500/28 bg-amber-500/12 px-4 py-3 text-xs dark:border-amber-400/28 dark:bg-amber-400/14">
-          <div className="flex min-w-0 items-center gap-2.5">
-            <span className="grid size-8 shrink-0 place-items-center rounded-xl bg-amber-500/20 text-amber-700 dark:text-amber-200">
-              <Lock className="size-4" />
-            </span>
-            <div className="min-w-0">
-              <div className="font-semibold text-amber-900 dark:text-amber-100">
-                {t('3-day free trial ended')}
-              </div>
-              <div className="truncate text-[11px] opacity-75">
-                {t('Unlock Findex')}
-              </div>
-            </div>
-          </div>
-          <button
-            type="button"
-            onClick={() => licenseApi.openLicense().catch(() => {})}
-            className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full bg-[#007aff] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[#006be0] dark:bg-[#0a84ff]"
-          >
-            <KeyRound className="size-3.5" />
-            <span>{t('Enter License Key')}</span>
-          </button>
-        </div>
-      )}
-
-      {licenseStatus?.state !== 'expired' && !hasQuery && snapshot.recentSearches.length > 0 && (
+      {!hasQuery && snapshot.recentSearches.length > 0 && (
         <div className="flex flex-wrap items-center gap-1.5 px-0.5">
           <span className="text-[10.5px] font-medium opacity-55">{t('Recent Searches')}</span>
           {snapshot.recentSearches.slice(0, 4).map((recent) => (
@@ -614,7 +564,7 @@ export function SearchPanel({
         </div>
       )}
 
-      {licenseStatus?.state !== 'expired' && hasQuery &&
+      {hasQuery &&
         (showSplitPreview && selectedResult ? (
           <div className="flex max-h-[420px] min-h-[280px] gap-2.5 cursor-default">
             <div

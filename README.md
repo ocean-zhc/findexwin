@@ -1,12 +1,27 @@
 # Findex for Windows
 
 <p align="center">
-  开源本地多模态语义检索 + 全盘毫秒级文件名/全文即时搜索（Windows x64 / ARM64）
+  <strong>100% 免费开源本地多模态语义检索 + 全盘毫秒级文件名/全文即时搜索（Windows x64 / ARM64）</strong>
 </p>
 
 <p align="center">
-  macOS 版本见 <a href="https://github.com/ocean-zhc/findexmac">ocean-zhc/findexmac</a> · 许可证：<a href="LICENSE">MIT</a>
+  <a href="https://findexmac.com/win"><strong>Windows 官网：findexmac.com/win</strong></a> ·
+  <a href="https://findexmac.com/"><strong>macOS 官网：findexmac.com</strong></a> ·
+  <a href="https://github.com/ocean-zhc/findexmac">macOS 开源仓库</a> ·
+  <a href="LICENSE">MIT License</a>
 </p>
+
+<p align="center">
+  <strong>永久免费 · MIT 开源 · 无试用期、无付费墙、无激活码 · 完全本地离线</strong>（原付费结账与授权校验已永久锁定关闭）
+</p>
+
+## 官网与开源仓库
+
+- **Windows 官网**：[https://findexmac.com/win](https://findexmac.com/win)
+- **macOS 官网**：[https://findexmac.com/](https://findexmac.com/)
+- **Windows 仓库**：[https://github.com/ocean-zhc/findexwin](https://github.com/ocean-zhc/findexwin)
+- **macOS 仓库**：[https://github.com/ocean-zhc/findexmac](https://github.com/ocean-zhc/findexmac)
+- **开源协议**：[MIT License](LICENSE)（所有功能永久免费开放，不设试用期限，无需注册账号或输入密钥）
 
 ## 架构概览
 
@@ -27,6 +42,7 @@
 - **跨进程 IPC**：使用按数据目录 FNV-1a 64-bit 派生的 Windows Named Pipe（`\\.\pipe\findex-index-<hash>`），`indexer` 与 Tauri Shell 共享完全一致的路径归一化算法。
 - **内置离线 OCR**：`findex-index.exe ocr <image>` 调用 Windows WinRT `Windows.Media.Ocr.OcrEngine`，无需外部模型或联网；Swift 语义引擎在 Windows 下自动桥接。
 - **原生 Windows 体验**：适配 `Ctrl` / `Alt` / `Shift` 快捷键文案、`在资源管理器中显示`、任务栏深浅色托盘图标反色、底部任务栏向上弹出，以及 NSIS 卸载清理 `%LOCALAPPDATA%\Findex`。
+- **完全离线与免费开源**：无试用期、无付费墙、无授权校验请求，全部索引与检索在本机完成。
 
 ## Windows 本地构建步骤
 
@@ -57,9 +73,8 @@ MODELS=/path/to/models core/scripts/check-windows-package.sh \
 ## 数据目录与环境变量
 
 - **索引与模型目录**：`%LOCALAPPDATA%\Findex\{Models,index,DiskIndex}`
-- **`FINDEX_PURCHASE_URL`**：构建期可选覆盖许可证购买地址
 - **`FINDEX_INDEX_BIN`**：运行期可选覆盖 `findex-index.exe` 路径（用于 OCR 与磁盘搜索辅助调试）
 
 ## 许可证与致谢
 
-本项目以 [MIT License](LICENSE) 开源。完整第三方许可证声明见 [core/Resources/Acknowledgements.txt](core/Resources/Acknowledgements.txt) 与安装包内的 `THIRD-PARTY-NOTICES.txt`。
+本项目以 [MIT License](LICENSE) 开源，永久免费使用。完整第三方许可证声明见 [core/Resources/Acknowledgements.txt](core/Resources/Acknowledgements.txt) 与安装包内的 `THIRD-PARTY-NOTICES.txt`。

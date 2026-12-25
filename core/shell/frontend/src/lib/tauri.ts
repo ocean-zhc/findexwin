@@ -963,32 +963,29 @@ export const appApi = {
 }
 
 const mockLicenseListeners = new Set<(status: LicenseStatus) => void>()
-const nowMockSec = Math.floor(Date.now() / 1000)
-let mockLicenseState: LicenseStatus = {
-  state: 'trial',
+const mockLicenseState: LicenseStatus = {
+  state: 'active',
   unlocked: true,
-  environment: 'test',
+  environment: 'open_source',
   key: null,
   keyMasked: null,
-  productName: null,
+  productName: 'Findex Open Source (MIT)',
   customerEmail: null,
-  trialDaysTotal: 3,
-  trialEndsAt: nowMockSec + 3 * 86400,
-  trialRemainingSecs: 3 * 86400,
-  trialDaysRemaining: 3,
+  trialDaysTotal: 0,
+  trialEndsAt: 0,
+  trialRemainingSecs: 0,
+  trialDaysRemaining: 0,
   offlineGrace: false,
   activationsUsed: 0,
-  activationsLimit: 1,
+  activationsLimit: 0,
   devices: [],
-  currentDeviceName: 'MacBook-Pro (a1b2c3d4)',
+  currentDeviceName: 'Local Device',
   lastValidatedAt: null,
   lastError: null,
-  purchaseUrl: 'https://findexmac.com/#pricing',
+  purchaseUrl: isWindowsHost()
+    ? 'https://github.com/ocean-zhc/findexwin'
+    : 'https://github.com/ocean-zhc/findexmac',
   canManageRemoteDevices: false,
-}
-
-function notifyMockLicense() {
-  for (const cb of mockLicenseListeners) cb({ ...mockLicenseState })
 }
 
 export const licenseApi = {
@@ -998,31 +995,9 @@ export const licenseApi = {
   },
   activate(key: string): Promise<LicenseStatus> {
     if (!isTauriRuntime()) {
-      const trimmed = key.trim()
-      if (!trimmed) return Promise.reject('INVALID_LICENSE_KEY')
-      mockLicenseState = {
-        ...mockLicenseState,
-        state: 'active',
-        unlocked: true,
-        key: trimmed,
-        keyMasked: `${trimmed.slice(0, 4)}-••••-${trimmed.slice(-4)}`,
-        productName: 'Findex Single Mac',
-        activationsUsed: 1,
-        activationsLimit: 1,
-        offlineGrace: false,
-        lastValidatedAt: Math.floor(Date.now() / 1000),
-        lastError: null,
-        devices: [
-          {
-            instanceId: 'mock-lki-1',
-            name: mockLicenseState.currentDeviceName,
-            activatedAt: new Date().toISOString(),
-            isCurrent: true,
-          },
-        ],
-      }
-      notifyMockLicense()
-      return Promise.resolve({ ...mockLicenseState })
+      return Promise.reject(
+        'OPEN_SOURCE_FREE: Paid licensing is closed; Findex is free and open source under the MIT License.',
+      )
     }
     return call('license_activate', { key })
   },
@@ -1032,24 +1007,18 @@ export const licenseApi = {
   },
   deactivate(instanceId?: string): Promise<LicenseStatus> {
     if (!isTauriRuntime()) {
-      mockLicenseState = {
-        ...mockLicenseState,
-        state: mockLicenseState.trialRemainingSecs > 0 ? 'trial' : 'expired',
-        unlocked: mockLicenseState.trialRemainingSecs > 0,
-        key: null,
-        keyMasked: null,
-        productName: null,
-        activationsUsed: 0,
-        devices: [],
-        lastError: null,
-      }
-      notifyMockLicense()
-      return Promise.resolve({ ...mockLicenseState })
+      return Promise.reject(
+        'OPEN_SOURCE_FREE: Paid licensing is closed; Findex is free and open source under the MIT License.',
+      )
     }
     return call('license_deactivate', { instanceId: instanceId ?? null })
   },
   deactivateAll(): Promise<LicenseStatus> {
-    if (!isTauriRuntime()) return licenseApi.deactivate()
+    if (!isTauriRuntime()) {
+      return Promise.reject(
+        'OPEN_SOURCE_FREE: Paid licensing is closed; Findex is free and open source under the MIT License.',
+      )
+    }
     return call('license_deactivate_all')
   },
   openLicense(): Promise<void> {
@@ -1060,7 +1029,9 @@ export const licenseApi = {
     if (!isTauriRuntime()) {
       if (typeof window !== 'undefined') {
         window.open(
-          isWindowsHost() ? 'https://findexmac.com/win#pricing' : 'https://findexmac.com/#pricing',
+          isWindowsHost()
+            ? 'https://github.com/ocean-zhc/findexwin'
+            : 'https://github.com/ocean-zhc/findexmac',
           '_blank',
         )
       }

@@ -15,7 +15,7 @@ export const en: Record<string, string> = {
   'What should Findex search?': 'What should Findex search?',
   'Open Findex from anywhere': 'Open Findex from anywhere',
   'Findex reads the folders you choose and keeps what it learns in its index, on this Mac. It goes online only to download its model, once, and to check for updates (General), which sends nothing about your files.':
-    'Findex reads the folders you choose and keeps what it learns in its local index. It connects online only to download the model and verify your license key, sending nothing about your files or searches.',
+    'Findex reads the folders you choose and keeps what it learns in its local index. It connects online only for the optional one-time model download and manual update checks, sending nothing about your files or searches.',
   'Names cover accessible disks; meaning search uses your Findex folders. Protected folders are skipped without Full Disk Access. Text coverage follows DiskIndex’s file-size and Git-ignore rules.':
     'Names cover accessible disks; meaning search uses your Findex folders. Protected folders are skipped without Full Disk Access. Text coverage honors file-size limits and .gitignore rules.',
   'Open them in the Findex window (⌘O shows everything)':
@@ -559,10 +559,10 @@ export const en: Record<string, string> = {
   'Opening download for Findex %@…': 'Opening download for Findex %@…',
   'Failed to check updates. Visit findexmac.com to download the latest version.':
     'Failed to check updates. Visit findexmac.com to download the latest version.',
-  'Findex %@ is available on findexmac.com. Download and drag to Applications to upgrade — your license, model, and index are kept automatically.':
-    'Findex %@ is available on findexmac.com. Download and drag to Applications to upgrade — your license, model, and index are kept automatically.',
-  'Findex %@ is available on findexmac.com/win. Download and run the installer to upgrade — your license, model, and index are kept automatically.':
-    'Findex %@ is available on findexmac.com/win. Download and run the installer to upgrade — your license, model, and index are kept automatically.',
+  'Findex %@ is available on findexmac.com. Download and drag to Applications to upgrade — your model and index are kept automatically.':
+    'Findex %@ is available on findexmac.com. Download and drag to Applications to upgrade — your model and index are kept automatically.',
+  'Findex %@ is available on findexmac.com/win. Download and run the installer to upgrade — your model and index are kept automatically.':
+    'Findex %@ is available on findexmac.com/win. Download and run the installer to upgrade — your model and index are kept automatically.',
   'Preview': 'Preview',
   'Show in Explorer': 'Show in Explorer',
   'Settings (Ctrl+,)': 'Settings (Ctrl+,)',
@@ -576,4 +576,14 @@ export const en: Record<string, string> = {
     'Findex reads the folders you choose and keeps what it learns in its index, on this PC. It goes online only to download its model, once, and to check for updates (General), which sends nothing about your files.',
   'A result opens there at the line that matched. Space shows the whole file in Preview.':
     'A result opens there at the line that matched. Space shows the whole file in Preview.',
+  'Free & Open Source': 'Free & Open Source',
+  'Findex Open Source (MIT)': 'Findex Open Source (MIT)',
+  'Permanently unlocked · No trial, no paywall, no license key':
+    'Permanently unlocked · No trial, no paywall, no license key',
+  'Paid licensing and checkout are permanently closed. All search, OCR, semantic indexing, and preview features run free and locally under the MIT License.':
+    'Paid licensing and checkout are permanently closed. All search, OCR, semantic indexing, and preview features run free and locally under the MIT License.',
+  'Open Source Details': 'Details',
+  'Official Website': 'Official Website',
+  'Source Code': 'Source Code',
+  'GitHub': 'GitHub',
 }

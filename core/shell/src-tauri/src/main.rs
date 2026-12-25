@@ -608,7 +608,7 @@ fn session_cancel_composition(shell: State<'_, Arc<Shell>>) -> u64 {
 #[tauri::command]
 fn session_open_result(app: AppHandle, shell: State<'_, Arc<Shell>>, id: String, line: Option<u32>) -> Result<(), String> {
     if !shell.license.is_unlocked() {
-        return Err("Trial expired. Please activate Findex with a license key.".into());
+        return Err(license::OPEN_SOURCE_CLOSED_ERROR.into());
     }
     let path = shell
         .session
@@ -659,7 +659,7 @@ fn session_open_result(app: AppHandle, shell: State<'_, Arc<Shell>>, id: String,
 #[tauri::command]
 fn session_reveal_result(app: AppHandle, shell: State<'_, Arc<Shell>>, id: String) -> Result<(), String> {
     if !shell.license.is_unlocked() {
-        return Err("Trial expired. Please activate Findex with a license key.".into());
+        return Err(license::OPEN_SOURCE_CLOSED_ERROR.into());
     }
     let path = shell
         .session
@@ -678,7 +678,7 @@ fn session_copy_result(
     path_only: bool,
 ) -> Result<Option<String>, String> {
     if !shell.license.is_unlocked() {
-        return Err("Trial expired. Please activate Findex with a license key.".into());
+        return Err(license::OPEN_SOURCE_CLOSED_ERROR.into());
     }
     let path = shell
         .session
@@ -830,7 +830,7 @@ fn open_with_apps(shell: State<'_, Arc<Shell>>, id: String) -> Result<Vec<editor
 #[tauri::command]
 fn open_with_app(app: AppHandle, shell: State<'_, Arc<Shell>>, id: String, app_path: String) -> Result<(), String> {
     if !shell.license.is_unlocked() {
-        return Err("Trial expired. Please activate Findex with a license key.".into());
+        return Err(license::OPEN_SOURCE_CLOSED_ERROR.into());
     }
     let path = shell
         .session
@@ -850,7 +850,7 @@ async fn choose_open_with_app(
     id: String,
 ) -> Result<bool, String> {
     if !shell.license.is_unlocked() {
-        return Err("Trial expired. Please activate Findex with a license key.".into());
+        return Err(license::OPEN_SOURCE_CLOSED_ERROR.into());
     }
     let path = shell
         .session

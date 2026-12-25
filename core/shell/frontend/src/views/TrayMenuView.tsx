@@ -1,7 +1,6 @@
 import {
   ArrowUpCircle,
   FolderPlus,
-  KeyRound,
   LayoutGrid,
   Pause,
   Play,
@@ -363,20 +362,6 @@ export function TrayMenuView({
             label={paused ? t('Resume Indexing') : t('Pause Indexing')}
             disabled={!hasFolders}
             onActivate={() => trigger('pause')}
-          />
-          <MenuActionButton
-            icon={<KeyRound />}
-            label={t('License')}
-            shortcut={
-              state.license?.state === 'active'
-                ? t('Activated')
-                : state.license?.state === 'trial'
-                  ? t('Trial')
-                  : state.license?.state === 'expired'
-                    ? t('Expired')
-                    : undefined
-            }
-            onActivate={() => trigger('license')}
           />
         </div>
 

@@ -4,17 +4,16 @@ import {
   ChevronDown,
   Copy,
   Download,
+  ExternalLink,
   FolderOpen,
   FolderPlus,
   KeyRound,
-  Lock,
   Minus,
   Pause,
   Play,
   RefreshCw,
   Shield,
   SlidersHorizontal,
-  Sparkles,
   X,
 } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
@@ -27,7 +26,7 @@ import { LicenseDialog } from '@/components/LicenseDialog'
 import { LiquidGlassTabs } from '@/components/LiquidGlassTabs'
 import { toast } from '@/components/liquid-glass/glass-toast'
 import { useI18n } from '@/i18n'
-import { basenameOf, formatBytes, formatCount, formatTrialRemaining } from '@/lib/format'
+import { basenameOf, formatBytes, formatCount } from '@/lib/format'
 import { canEscapeCloseOverlay } from '@/lib/keyboard'
 import { canDragWindowHeaderFromTarget } from '@/lib/panelDrag'
 import { shortcutKeyName } from '@/lib/shortcut'
@@ -619,67 +618,47 @@ export function SettingsView({
         <div className="mx-auto w-full max-w-3xl space-y-3">
           {tab === 'general' && (
             <>
-              {activeLicense && (
-                <GlassCard
-                  material={cardLook.material}
-                  tint={cardLook.tint}
-                  blur={cardLook.blur}
-                  optics={cardLook.optics}
-                  className={`glass-fallback-surface flex flex-wrap items-center justify-between gap-3 rounded-2xl p-4 ${SETTINGS_CARD_SHADOW} ${cardLook.className}`}
-                >
-                  <div className="flex min-w-0 items-center gap-3">
-                    <span
-                      aria-hidden="true"
-                      className={`grid size-8 shrink-0 place-items-center rounded-xl text-white shadow-xs ${
-                        activeLicense.state === 'active'
-                          ? 'bg-gradient-to-b from-emerald-400 to-emerald-600'
-                          : activeLicense.state === 'trial'
-                            ? 'bg-gradient-to-b from-[#38a0ff] to-[#007aff]'
-                            : 'bg-gradient-to-b from-amber-400 to-amber-600'
-                      }`}
-                    >
-                      {activeLicense.state === 'active' ? (
-                        <BadgeCheck className="size-4" />
-                      ) : activeLicense.state === 'trial' ? (
-                        <Sparkles className="size-4" />
-                      ) : (
-                        <Lock className="size-4" />
-                      )}
-                    </span>
-                    <div className="min-w-0">
-                      <div className="flex flex-wrap items-center gap-2 text-sm font-semibold">
-                        <span>{t('License')}</span>
-                        {activeLicense.environment === 'test' && (
-                          <span className="rounded-full bg-amber-500/15 px-1.5 py-0.5 text-[10px] font-semibold text-amber-800 dark:bg-amber-400/20 dark:text-amber-200">
-                            {t('Test Mode')}
-                          </span>
-                        )}
-                      </div>
-                      <div className="truncate text-xs opacity-70 tabular-nums">
-                        {activeLicense.state === 'active'
-                          ? t('Unlocked · %lld / %lld', activeLicense.activationsUsed, activeLicense.activationsLimit)
-                          : activeLicense.state === 'trial'
-                            ? t('Trial active · %@', formatTrialRemaining(activeLicense.trialRemainingSecs, lang))
-                            : t('3-day free trial ended')}
-                      </div>
+              <GlassCard
+                material={cardLook.material}
+                tint={cardLook.tint}
+                blur={cardLook.blur}
+                optics={cardLook.optics}
+                className={`glass-fallback-surface flex flex-wrap items-center justify-between gap-3 rounded-2xl p-4 ${SETTINGS_CARD_SHADOW} ${cardLook.className}`}
+              >
+                <div className="flex min-w-0 items-center gap-3">
+                  <span
+                    aria-hidden="true"
+                    className="grid size-8 shrink-0 place-items-center rounded-xl bg-gradient-to-b from-emerald-400 to-emerald-600 text-white shadow-xs"
+                  >
+                    <BadgeCheck className="size-4" />
+                  </span>
+                  <div className="min-w-0">
+                    <div className="flex flex-wrap items-center gap-2 text-sm font-semibold">
+                      <span>{t('Free & Open Source')}</span>
+                      <span className="rounded-full bg-emerald-500/15 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-800 dark:bg-emerald-400/20 dark:text-emerald-200">
+                        MIT
+                      </span>
+                    </div>
+                    <div className="truncate text-xs opacity-70">
+                      {t('Permanently unlocked · No trial, no paywall, no license key')}
                     </div>
                   </div>
-                  <GlassButton
-                    size="sm"
-                    material={btnLook.material}
-                    tint={btnLook.tint}
-                    className={btnLook.className}
-                    icon={<KeyRound className="size-3.5" />}
-                    iconPosition="start"
-                    onClick={() => {
-                      if (onOpenLicense) onOpenLicense()
-                      else setLicenseDialogOpen(true)
-                    }}
-                  >
-                    {activeLicense.state === 'active' ? t('Manage License') : t('Activate License')}
-                  </GlassButton>
-                </GlassCard>
-              )}
+                </div>
+                <GlassButton
+                  size="sm"
+                  material={btnLook.material}
+                  tint={btnLook.tint}
+                  className={btnLook.className}
+                  icon={<ExternalLink className="size-3.5" />}
+                  iconPosition="start"
+                  onClick={() => {
+                    if (onOpenLicense) onOpenLicense()
+                    else setLicenseDialogOpen(true)
+                  }}
+                >
+                  {t('Open Source Details')}
+                </GlassButton>
+              </GlassCard>
 
               <GlassCard
                 material={cardLook.material}
@@ -1012,8 +991,8 @@ export function SettingsView({
                       <div className="mb-2 rounded-xl border border-[#007aff]/25 bg-[#007aff]/10 px-3 py-2 text-xs leading-relaxed text-[#0055b3] dark:border-[#38a0ff]/30 dark:bg-[#38a0ff]/15 dark:text-[#9ed0ff]">
                         {t(
                           mac
-                            ? 'Findex %@ is available on findexmac.com. Download and drag to Applications to upgrade — your license, model, and index are kept automatically.'
-                            : 'Findex %@ is available on findexmac.com/win. Download and run the installer to upgrade — your license, model, and index are kept automatically.',
+                            ? 'Findex %@ is available on findexmac.com. Download and drag to Applications to upgrade — your model and index are kept automatically.'
+                            : 'Findex %@ is available on findexmac.com/win. Download and run the installer to upgrade — your model and index are kept automatically.',
                           updateStatus.latestVersion,
                         )}
                       </div>
@@ -1589,7 +1568,7 @@ export function SettingsView({
       {!onOpenLicense && (
         <LicenseDialog
           open={licenseDialogOpen}
-          dismissible={activeLicense?.state !== 'expired'}
+          dismissible={true}
           status={activeLicense}
           appearance={appearance}
           onClose={() => setLicenseDialogOpen(false)}
