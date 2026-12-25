@@ -75,6 +75,25 @@ MODELS=/path/to/models core/scripts/check-windows-package.sh \
 - **索引与模型目录**：`%LOCALAPPDATA%\Findex\{Models,index,DiskIndex}`
 - **`FINDEX_INDEX_BIN`**：运行期可选覆盖 `findex-index.exe` 路径（用于 OCR 与磁盘搜索辅助调试）
 
+## 请我喝杯咖啡 ☕
+
+Findex 坚持以 MIT 协议完全免费开源，所有功能永久免费、无试用期、无付费墙。如果它帮你找回过重要文件、省下了不少时间，欢迎点个 **Star ⭐**，或者自愿请作者喝杯咖啡，支持 macOS 与 Windows 双端持续维护与迭代：
+
+<table>
+  <tr>
+    <td align="center">
+      <img src="docs/donate-wechat.jpg" width="220" alt="微信赞赏码（zseawin）" /><br />
+      <strong>微信赞赏（WeChat Pay）</strong>
+    </td>
+    <td align="center">
+      <img src="docs/donate-alipay.jpg" width="220" alt="支付宝赞赏码（ocean）" /><br />
+      <strong>支付宝（Alipay）</strong>
+    </td>
+  </tr>
+</table>
+
+> 完全自愿 · 无论是否赞赏，都享有完全一致的全部功能。
+
 ## 许可证与致谢
 
 本项目以 [MIT License](LICENSE) 开源，永久免费使用。完整第三方许可证声明见 [core/Resources/Acknowledgements.txt](core/Resources/Acknowledgements.txt) 与安装包内的 `THIRD-PARTY-NOTICES.txt`。
