@@ -1,0 +1,65 @@
+[package]
+name = "findex-shell"
+version = "0.8.0"
+description = "Findex: unified semantic, filename, content and code search shell with Liquid Glass UI"
+edition = "2021"
+publish = false
+
+[features]
+custom-protocol = ["tauri/custom-protocol"]
+
+[build-dependencies]
+tauri-build = { version = "2.7.2", features = [] }
+
+[dependencies]
+tauri = { version = "2.12.3", features = ["tray-icon", "protocol-asset", "macos-private-api", "image-png"] }
+tauri-plugin-global-shortcut = "2.4.1"
+tauri-plugin-opener = "2.7.1"
+tauri-plugin-single-instance = "2.5.3"
+tauri-plugin-dialog = "2.8.2"
+tauri-plugin-autostart = "2.5.1"
+notify = "8.2.0"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["sync", "time", "net", "io-util", "rt"] }
+image = { version = "0.25.10", default-features = false, features = ["png", "jpeg", "gif", "webp", "bmp"] }
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+sha2 = "0.10"
+hmac = "0.12"
+base64 = "0.22"
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+# A job object that ends the helpers with the shell, the taskbar's theme for the tray icon, and the local time for set
+# hours (already in Tauri's build on Windows).
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_Security", "Win32_System_JobObjects",
+                                              "Win32_System_Registry", "Win32_System_SystemInformation",
+                                              "Win32_UI_Shell", "Win32_System_DataExchange", "Win32_System_Memory"] }
+
+# GNOME's shortcut settings, `--toggle` handed to the running Findex, and the panel's window on Wayland (all already in
+# Tauri's build on Linux).
+[target.'cfg(target_os = "linux")'.dependencies]
+gio = "0.18"
+gtk = "0.18"
+zbus = "5"
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+# Unwind (not abort) so a panic on a background thread or async task is contained and logged to crash.log
+# instead of killing the whole app with no trace.
+panic = "unwind"
+strip = true
+
+# Dragging a result out of the window: the system's drag on Windows and the Mac (on Linux, WebKit's own drag does it).
+[target.'cfg(not(target_os = "linux"))'.dependencies]
+drag = "2.1.1"
+
+# Native macOS NSPasteboard file-URL copy without osascript.
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2 = "0.6.5"
+objc2-app-kit = { version = "0.3.2", default-features = false, features = ["NSPasteboard", "NSWorkspace"] }
+objc2-foundation = { version = "0.3.2", default-features = false, features = ["NSArray", "NSBundle", "NSDictionary", "NSFileManager", "NSString", "NSURL"] }

@@ -1,0 +1,50 @@
+[package]
+name = "findex-index"
+version = "0.2.2"
+edition = "2024"
+license = "MIT"
+
+[dependencies]
+rayon = "1.12"
+memchr = "2.8"
+memmap2 = "0.9"
+regex = "1.12"
+regex-syntax = "0.8"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+unicode-normalization = "0.1"
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = [
+    "Win32_Foundation",
+    "Win32_Security",
+    "Win32_Storage_FileSystem",
+    "Win32_System_IO",
+    "Win32_System_Ioctl",
+    "Win32_System_Pipes",
+    "Win32_System_SystemInformation",
+    "Win32_System_Threading",
+] }
+windows = { version = "0.61", features = [
+    "Foundation",
+    "Foundation_Collections",
+    "Graphics_Imaging",
+    "Media_Ocr",
+    "Storage",
+    "Storage_Streams",
+] }
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+strip = true
+
+# Release plus symbols, for profilers: cargo build --profile profiling
+[profile.profiling]
+inherits = "release"
+debug = 1
+strip = false

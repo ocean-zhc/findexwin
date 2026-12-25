@@ -1,0 +1,244 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+  color-scheme: light;
+  --findex-bg: #f2f5fb;
+  --findex-bg-ambient:
+    radial-gradient(64% 52% at 14% 0%, rgba(96, 165, 250, 0.22) 0%, rgba(96, 165, 250, 0.05) 48%, transparent 78%),
+    radial-gradient(54% 48% at 88% 8%, rgba(167, 139, 250, 0.18) 0%, rgba(129, 140, 248, 0.04) 50%, transparent 78%),
+    radial-gradient(58% 46% at 52% 102%, rgba(56, 189, 248, 0.14) 0%, transparent 76%),
+    linear-gradient(180deg, #f6f8fd 0%, #edf2fa 100%);
+  --findex-window-veil: rgba(244, 247, 253, 0.56);
+  --findex-window-ambient:
+    radial-gradient(68% 54% at 16% -4%, rgba(96, 165, 250, 0.11) 0%, transparent 72%),
+    radial-gradient(58% 48% at 86% 4%, rgba(167, 139, 250, 0.08) 0%, transparent 74%);
+  --findex-fg: #111827;
+  --findex-fg-muted: #525d6f;
+  --findex-border: rgba(15, 23, 42, 0.10);
+  --findex-surface: rgba(255, 255, 255, 0.72);
+  --findex-surface-hover: rgba(15, 23, 42, 0.045);
+  --findex-surface-selected: rgba(10, 132, 255, 0.12);
+  --findex-accent: #007aff;
+  --findex-accent-fg: #ffffff;
+  --findex-mark-bg: rgba(250, 204, 21, 0.38);
+}
+
+[data-theme="dark"],
+.dark {
+  color-scheme: dark;
+  --findex-bg: #0f1422;
+  --findex-bg-ambient:
+    radial-gradient(64% 48% at 16% -6%, rgba(64, 134, 248, 0.30) 0%, rgba(64, 134, 248, 0.09) 46%, transparent 78%),
+    radial-gradient(52% 44% at 86% 2%, rgba(132, 92, 246, 0.24) 0%, rgba(86, 128, 232, 0.07) 48%, transparent 78%),
+    radial-gradient(58% 42% at 54% 106%, rgba(34, 174, 218, 0.20) 0%, transparent 74%),
+    linear-gradient(180deg, #161d30 0%, #101524 52%, #0c101c 100%);
+  --glass-tint: #24324e;
+  --findex-window-veil: rgba(17, 23, 38, 0.68);
+  --findex-window-ambient:
+    radial-gradient(66% 48% at 16% -6%, rgba(64, 134, 248, 0.20) 0%, transparent 72%),
+    radial-gradient(56% 44% at 86% 4%, rgba(132, 92, 246, 0.15) 0%, transparent 74%);
+  --findex-fg: #f4f7fd;
+  --findex-fg-muted: #aebbd0;
+  --findex-border: rgba(255, 255, 255, 0.16);
+  --findex-surface: rgba(24, 31, 47, 0.68);
+  --findex-surface-hover: rgba(255, 255, 255, 0.08);
+  --findex-surface-selected: rgba(10, 132, 255, 0.28);
+  --findex-accent: #0a84ff;
+  --findex-accent-fg: #ffffff;
+  --findex-mark-bg: rgba(250, 204, 21, 0.28);
+}
+
+/* Four visual appearance styles across native macOS glass windows and non-native backdrops */
+html[data-appearance="liquid-glass-clear"] {
+  --findex-window-veil: rgba(246, 249, 255, 0.34);
+  --findex-window-ambient:
+    radial-gradient(70% 52% at 16% -4%, rgba(96, 165, 250, 0.16) 0%, transparent 72%),
+    radial-gradient(58% 48% at 88% 6%, rgba(167, 139, 250, 0.12) 0%, transparent 74%),
+    radial-gradient(60% 44% at 50% 104%, rgba(56, 189, 248, 0.10) 0%, transparent 74%);
+  --findex-surface: rgba(255, 255, 255, 0.44);
+}
+html[data-appearance="liquid-glass-clear"].dark,
+html[data-appearance="liquid-glass-clear"][data-theme="dark"] {
+  --findex-window-veil: rgba(20, 27, 44, 0.54);
+  --findex-window-ambient:
+    radial-gradient(70% 50% at 16% -6%, rgba(72, 144, 255, 0.26) 0%, transparent 74%),
+    radial-gradient(56% 46% at 86% 4%, rgba(139, 92, 246, 0.20) 0%, transparent 76%),
+    radial-gradient(62% 44% at 54% 106%, rgba(45, 200, 232, 0.15) 0%, transparent 74%);
+  --glass-tint: #293958;
+  --findex-surface: rgba(30, 40, 64, 0.52);
+}
+html[data-appearance="liquid-glass-clear"]:not([data-native-glass="true"]) {
+  --findex-bg-ambient:
+    radial-gradient(72% 52% at 15% -4%, rgba(59, 130, 246, 0.24) 0%, transparent 72%),
+    radial-gradient(60% 48% at 88% 6%, rgba(139, 92, 246, 0.18) 0%, transparent 74%),
+    radial-gradient(56% 46% at 50% 102%, rgba(56, 189, 248, 0.14) 0%, transparent 74%),
+    linear-gradient(180deg, #f5f8ff 0%, #eaf0fb 100%);
+}
+html[data-appearance="liquid-glass-clear"]:not([data-native-glass="true"]).dark,
+html[data-appearance="liquid-glass-clear"]:not([data-native-glass="true"])[data-theme="dark"] {
+  --findex-bg-ambient:
+    radial-gradient(70% 50% at 16% -6%, rgba(72, 144, 255, 0.36) 0%, rgba(72, 144, 255, 0.12) 48%, transparent 78%),
+    radial-gradient(56% 46% at 86% 4%, rgba(139, 92, 246, 0.30) 0%, rgba(86, 128, 232, 0.09) 50%, transparent 78%),
+    radial-gradient(62% 44% at 54% 106%, rgba(45, 200, 232, 0.22) 0%, transparent 74%),
+    linear-gradient(180deg, #161d31 0%, #101625 55%, #0b0f1b 100%);
+}
+
+html[data-appearance="liquid-glass"] {
+  --findex-window-veil: rgba(244, 247, 253, 0.56);
+  --findex-window-ambient:
+    radial-gradient(68% 54% at 16% -4%, rgba(96, 165, 250, 0.11) 0%, transparent 72%),
+    radial-gradient(58% 48% at 86% 4%, rgba(167, 139, 250, 0.08) 0%, transparent 74%);
+}
+html[data-appearance="liquid-glass"].dark,
+html[data-appearance="liquid-glass"][data-theme="dark"] {
+  --findex-window-veil: rgba(17, 23, 38, 0.68);
+  --findex-window-ambient:
+    radial-gradient(66% 48% at 16% -6%, rgba(64, 134, 248, 0.20) 0%, transparent 72%),
+    radial-gradient(56% 44% at 86% 4%, rgba(132, 92, 246, 0.15) 0%, transparent 74%);
+  --glass-tint: #24324e;
+}
+
+html[data-appearance="frosted-clear"] {
+  --findex-window-veil: rgba(247, 248, 251, 0.46);
+  --findex-window-ambient: none;
+  --findex-surface: rgba(255, 255, 255, 0.56);
+}
+html[data-appearance="frosted-clear"].dark,
+html[data-appearance="frosted-clear"][data-theme="dark"] {
+  --findex-window-veil: rgba(18, 22, 32, 0.56);
+  --findex-window-ambient: none;
+  --glass-tint: #2c3344;
+  --findex-surface: rgba(30, 35, 48, 0.54);
+}
+html[data-appearance="frosted-clear"]:not([data-native-glass="true"]) {
+  --findex-bg: #f4f6fa;
+  --findex-bg-ambient: linear-gradient(180deg, #f7f8fb 0%, #eff2f7 100%);
+}
+html[data-appearance="frosted-clear"]:not([data-native-glass="true"]).dark,
+html[data-appearance="frosted-clear"]:not([data-native-glass="true"])[data-theme="dark"] {
+  --findex-bg: #121620;
+  --findex-bg-ambient: linear-gradient(180deg, #181d29 0%, #11151e 100%);
+}
+
+html[data-appearance="frosted"] {
+  --findex-window-veil: rgba(244, 246, 249, 0.78);
+  --findex-window-ambient: none;
+  --findex-surface: rgba(255, 255, 255, 0.80);
+}
+html[data-appearance="frosted"].dark,
+html[data-appearance="frosted"][data-theme="dark"] {
+  --findex-window-veil: rgba(19, 23, 33, 0.78);
+  --findex-window-ambient: none;
+  --glass-tint: #242a38;
+  --findex-surface: rgba(28, 32, 43, 0.82);
+}
+html[data-appearance="frosted"]:not([data-native-glass="true"]) {
+  --findex-bg: #f2f4f8;
+  --findex-bg-ambient: linear-gradient(180deg, #f5f7fa 0%, #eceff5 100%);
+}
+html[data-appearance="frosted"]:not([data-native-glass="true"]).dark,
+html[data-appearance="frosted"]:not([data-native-glass="true"])[data-theme="dark"] {
+  --findex-bg: #141720;
+  --findex-bg-ambient: linear-gradient(180deg, #1a1e28 0%, #13161f 100%);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", system-ui, sans-serif;
+  background-color: var(--findex-bg);
+  background-image: var(--findex-bg-ambient);
+  color: var(--findex-fg);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Keep macOS window views transparent so native NSGlassEffectView / NSVisualEffectView vibrancy shines through */
+html[data-native-glass="true"],
+html[data-native-glass="true"] body {
+  background: transparent !important;
+}
+
+html[data-native-glass="true"] #root {
+  background-color: var(--findex-window-veil, transparent);
+  background-image: var(--findex-window-ambient, none);
+}
+
+html[data-view="panel"],
+html[data-view="panel"] body,
+html[data-view="panel"] #root,
+html[data-view="tray"],
+html[data-view="tray"] body,
+html[data-view="tray"] #root {
+  background: transparent !important;
+  overflow: hidden;
+}
+
+[data-glass-fallback="true"] .glass-fallback-surface {
+  backdrop-filter: blur(18px) saturate(1.4);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  background: var(--findex-surface);
+  border: 1px solid var(--findex-border);
+}
+
+/* Specular diagonal crystal-glass rim for modular menu bar cards (Clean / macOS 27 feel) */
+.tray-glass-card {
+  position: relative;
+  isolation: isolate;
+}
+.tray-glass-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  z-index: 1;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.94) 0%,
+    rgba(255, 255, 255, 0.24) 36%,
+    rgba(255, 255, 255, 0.12) 64%,
+    rgba(255, 255, 255, 0.72) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+}
+.dark .tray-glass-card::before,
+[data-theme="dark"] .tray-glass-card::before {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.50) 0%,
+    rgba(255, 255, 255, 0.13) 36%,
+    rgba(255, 255, 255, 0.06) 64%,
+    rgba(186, 214, 255, 0.36) 100%
+  );
+}
+html[data-appearance="frosted-clear"] .tray-glass-card::before {
+  opacity: 0.55;
+}
+html[data-appearance="frosted"] .tray-glass-card::before {
+  opacity: 0.35;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

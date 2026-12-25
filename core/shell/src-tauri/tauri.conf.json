@@ -1,0 +1,42 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Findex",
+  "mainBinaryName": "Findex",
+  "version": "0.8.0",
+  "identifier": "com.findex.shell",
+  "build": {
+    "frontendDist": "../dist",
+    "devUrl": "http://localhost:5173",
+    "beforeDevCommand": "pnpm --dir frontend dev",
+    "beforeBuildCommand": "pnpm --dir frontend build"
+  },
+  "app": {
+    "withGlobalTauri": false,
+    "macOSPrivateApi": true,
+    "windows": [],
+    "security": {
+      "csp": "default-src 'self'; connect-src ipc: http://ipc.localhost https://ipc.localhost; img-src 'self' findex-media: http://findex-media.localhost https://findex-media.localhost asset: http://asset.localhost https://asset.localhost data: blob:; media-src 'self' findex-media: http://findex-media.localhost https://findex-media.localhost asset: http://asset.localhost https://asset.localhost data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:",
+      "devCsp": "default-src 'self' http://localhost:5173 ws://localhost:5173; connect-src ipc: http://ipc.localhost https://ipc.localhost http://localhost:5173 ws://localhost:5173; img-src 'self' http://localhost:5173 findex-media: http://findex-media.localhost https://findex-media.localhost asset: http://asset.localhost https://asset.localhost data: blob:; media-src 'self' http://localhost:5173 findex-media: http://findex-media.localhost https://findex-media.localhost asset: http://asset.localhost https://asset.localhost data: blob:; style-src 'self' 'unsafe-inline' http://localhost:5173; font-src 'self' data: http://localhost:5173",
+      "assetProtocol": {
+        "enable": true,
+        "scope": []
+      }
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "category": "Utility",
+    "shortDescription": "Search your files by name, text, and meaning, on your computer",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "windows": {
+      "nsis": { "installerHooks": "windows/hooks.nsh" }
+    }
+  }
+}

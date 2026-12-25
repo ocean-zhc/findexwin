@@ -1,0 +1,173 @@
+# Windows CI workflow for findexwin (x64 and ARM64 NSIS installers).
+# Manually run via: gh workflow run windows-packages.yml --repo ocean-zhc/findexwin --ref main
+name: Windows Packages
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Branch or tag to build
+        default: main
+      arch:
+        description: Target Windows architecture(s)
+        type: choice
+        default: all
+        options:
+          - all
+          - x64
+          - arm64
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    name: Plan Windows matrix
+    runs-on: ubuntu-latest
+    outputs:
+      include: ${{ steps.matrix.outputs.include }}
+    steps:
+      - id: matrix
+        env:
+          INPUT_ARCH: ${{ inputs.arch || 'all' }}
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os
+
+          targets = [
+              {
+                  "arch": "x64",
+                  "runner": "windows-2025",
+                  "msystem": "MINGW64",
+                  "msys2_packages": (
+                      "make mingw-w64-x86_64-gcc mingw-w64-x86_64-meson "
+                      "mingw-w64-x86_64-ninja mingw-w64-x86_64-nasm "
+                      "mingw-w64-x86_64-pkgconf mingw-w64-x86_64-zlib"
+                  ),
+                  "swift_arch": "amd64",
+                  "msvc_arch": "amd64",
+                  "vulkan_platform": "windows",
+                  "vulkan_arch": "X64",
+                  "vulkan_sha256": "94a82d378f7a5e3e54c9db7d2fb7016af136e14ac0a18dbf0f2f67a36352d141",
+              },
+              {
+                  "arch": "arm64",
+                  "runner": "windows-11-arm",
+                  "msystem": "CLANGARM64",
+                  "msys2_packages": (
+                      "make mingw-w64-clang-aarch64-toolchain mingw-w64-clang-aarch64-meson "
+                      "mingw-w64-clang-aarch64-ninja mingw-w64-clang-aarch64-pkgconf "
+                      "mingw-w64-clang-aarch64-zlib"
+                  ),
+                  "swift_arch": "arm64",
+                  "msvc_arch": "arm64",
+                  "vulkan_platform": "warm",
+                  "vulkan_arch": "ARM64",
+                  "vulkan_sha256": "4af4e6a08eebd55695e7c4bb54a69ed65f21a727b5cb54af4fd78c3489b4b9a0",
+              },
+          ]
+          choice = os.environ.get("INPUT_ARCH", "all")
+          selected = targets if choice == "all" else [t for t in targets if t["arch"] == choice]
+          print("include=" + json.dumps(selected))
+          PY
+
+  windows:
+    name: Windows (${{ matrix.arch }})
+    needs: plan
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      # x64 is listed first and runs first; arm64 follows once it finishes.
+      max-parallel: 1
+      matrix:
+        include: ${{ fromJson(needs.plan.outputs.include) }}
+    env:
+      FINDEX_WINDOWS_ARCH: ${{ matrix.arch }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.ref || github.ref }}
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        id: ffmpeg
+        with:
+          path: core/Vendor/ffmpeg
+          key: ffmpeg-windows-${{ matrix.arch }}-${{ hashFiles('core/scripts/build-ffmpeg.sh') }}
+      - uses: msys2/setup-msys2@ec48f7c5447b3140e2b088413ae3a55687bccb6e # v2.33.0
+        if: steps.ffmpeg.outputs.cache-hit != 'true'
+        with:
+          msystem: ${{ matrix.msystem }}
+          release: false
+          update: true
+          install: ${{ matrix.msys2_packages }}
+      - name: Build minimal LGPL ffmpeg
+        if: steps.ffmpeg.outputs.cache-hit != 'true'
+        shell: msys2 {0}
+        run: core/scripts/build-ffmpeg.sh
+      - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        if: steps.ffmpeg.outputs.cache-hit != 'true'
+        with:
+          path: core/Vendor/ffmpeg
+          key: ffmpeg-windows-${{ matrix.arch }}-${{ hashFiles('core/scripts/build-ffmpeg.sh') }}
+      - uses: compnerd/gha-setup-swift@bbae8ce86bac5a3449f3992b3d88bc4ca25f2057 # v0.5.0
+        with:
+          swift-version: swift-6.4.0-release
+          swift-build: 6.4.0-RELEASE
+          build_arch: ${{ matrix.swift_arch }}
+      - uses: ilammy/msvc-dev-cmd@0b201ec74fa43914dc39ae48a89fd1d8cb592756 # v1.13.0
+        with:
+          arch: ${{ matrix.msvc_arch }}
+      - name: Install Vulkan SDK
+        shell: bash
+        run: |
+          version=1.4.363.0
+          temp=$(cygpath -u "$RUNNER_TEMP")
+          curl -fsSL -o "$temp/vulkansdk.exe" \
+            "https://sdk.lunarg.com/sdk/download/$version/${{ matrix.vulkan_platform }}/vulkansdk-windows-${{ matrix.vulkan_arch }}-$version.exe"
+          echo "${{ matrix.vulkan_sha256 }}  $temp/vulkansdk.exe" | sha256sum -c -
+          "$temp/vulkansdk.exe" --root "C:\\VulkanSDK\\$version" --accept-licenses --default-answer --confirm-command install
+          echo "VULKAN_SDK=C:\\VulkanSDK\\$version" >> "$GITHUB_ENV"
+          echo "C:\\VulkanSDK\\$version\\Bin" >> "$GITHUB_PATH"
+      - name: Ensure pnpm is available
+        shell: bash
+        run: command -v pnpm >/dev/null 2>&1 || npm install -g pnpm
+      - name: Run unit tests (disk_index, shell, frontend)
+        shell: bash
+        run: |
+          export PATH="$(dirname "$(command -v cl)"):$PATH"
+          pnpm --dir core/shell/frontend install --frozen-lockfile
+          pnpm --dir core/shell/frontend run typecheck
+          pnpm --dir core/shell/frontend run test
+          pnpm --dir core/shell/frontend run build
+          cargo test --manifest-path indexer/Cargo.toml --locked
+          cargo test --manifest-path core/shell/src-tauri/Cargo.toml --locked
+      - name: Build Windows installer
+        shell: bash
+        env:
+          FINDEX_DODO_ENV: live
+          FINDEX_PURCHASE_URL: https://findexmac.com/win#pricing
+        run: |
+          export PATH="$(dirname "$(command -v cl)"):$PATH"
+          if ! command -v ninja >/dev/null 2>&1 && [[ -n "${VSINSTALLDIR:-}" ]]; then
+            vs_ninja="$(cygpath -u "$VSINSTALLDIR")/Common7/IDE/CommonExtensions/Microsoft/CMake/Ninja"
+            [[ -x "$vs_ninja/ninja.exe" ]] && export PATH="$vs_ninja:$PATH"
+          fi
+          core/scripts/fetch-vendor.sh
+          core/scripts/build-llama.sh
+          core/scripts/package-windows.sh
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: Findex-windows-${{ matrix.arch }}
+          path: |
+            core/shell/src-tauri/target/release/bundle/nsis/*.exe
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: models
+          key: embeddinggemma-2-q8_0-bfcd298-windows
+      - name: Verify installed package
+        shell: bash
+        run: |
+          installer=("$PWD"/core/shell/src-tauri/target/release/bundle/nsis/*-setup.exe)
+          MODELS="$PWD/models" core/scripts/check-windows-package.sh "${installer[0]}"

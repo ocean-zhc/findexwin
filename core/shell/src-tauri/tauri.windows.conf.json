@@ -1,0 +1,10 @@
+{
+  "mainBinaryName": "Findex",
+  "bundle": {
+    "windows": {
+      "nsis": {
+        "installMode": "currentUser"
+      }
+    }
+  }
+}

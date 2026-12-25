@@ -1,0 +1,51 @@
+# macOS & editor files
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+*.swp
+*.swo
+*~
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Secrets, signing identities, certificates, and local env files
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+.secrets.env
+.sign-id
+*.p12
+*.pfx
+*.pem
+*.key
+*.cer
+*.cert
+*.mobileprovision
+*.provisionprofile
+
+# Build outputs & vendored binaries
+core/.build/
+core/.swiftpm/
+core/build.noindex/
+core/Vendor/
+core/.dev/
+core/evals/*.local.json
+core/shell/src-tauri/target/
+core/shell/src-tauri/gen/
+core/shell/src-tauri/helper/
+core/shell/src-tauri/THIRD-PARTY-NOTICES.txt
+core/shell/dist/
+core/shell/frontend/node_modules/
+indexer/target/
+dist-windows/
+
+# Python, caches, logs
+__pycache__/
+*.pyc
+*.log
+npm-debug.log*
+pnpm-debug.log*
